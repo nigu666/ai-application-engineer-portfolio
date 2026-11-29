@@ -92,7 +92,7 @@
     MEDIA.push({id:"web-overview",group:"web",title:"智慧增殖站综合看板",src:"assets/web-prototype/overview.png",alt:"智慧增殖站 Web 交互原型中的综合看板与业务模块",caption:"已有 Web 原型的综合看板，展示页面布局、筛选与业务模块入口。"});
 
     const PROJECTS = [
-      {id:"picture",section:"picture-editor",name:"AI 修图智能体",kind:"个人项目 · AI 协作开发",description:"自然语言规划修图，画布编辑、预览与导出。",technical:"FastAPI 提供接口，Redis 与 ARQ Worker 处理异步任务。",media:"picture-workbench",icon:"image",url:"https://github.com/nigu666/ai-picture-editor",linkLabel:"项目源码"},
+      {id:"picture",section:"picture-editor",name:"AI 修图智能体",kind:"个人项目 · AI 协作开发",description:"用一句话提出修图要求，核对 AI 计划后再编辑、导出。",technical:"FastAPI 提供接口，Redis 与 ARQ Worker 处理异步任务。",media:"picture-workbench",icon:"image",url:"https://github.com/nigu666/ai-picture-editor",linkLabel:"项目源码"},
       {id:"dify",section:"evidence",name:"智慧水产 AI 助手",kind:"实习实践 · Dify / RAG",description:"知识问答、设备查询，接入已有业务 API。",technical:"Dify 组织检索与工作流，按问题类型调用知识库或业务接口。",media:"workflow",icon:"workflow",url:"../zhihui-shuichan-jiaohu-yuanxing/智慧水产设备管理助手/",linkLabel:"移动端原型"},
       {id:"web",section:"web-detail",name:"Web 交互原型",kind:"实习实践 · 业务与交互",description:"设备、生产与报修业务的页面和流程。",technical:"梳理业务字段、页面状态与跨模块交互，参与页面迁移适配。",media:"web-overview",icon:"layout",url:"../zhihui-shuichan-jiaohu-yuanxing/智慧增殖站综合看板/",linkLabel:"打开 Web 原型"},
       {id:"twin",section:"twin-detail",name:"数据可视化",kind:"实习实践 · 监控与数字孪生原型",description:"养殖监控、图表交互与数字孪生原型。",technical:"组织水质、设备、告警和监控信息，呈现图表与场景交互。",media:"dashboard",icon:"chart",url:"../zhihui-shuichan-jiaohu-yuanxing/渔立方数据驾驶舱/",linkLabel:"打开数据驾驶舱"}
@@ -136,8 +136,8 @@
       </div>;
     }
 
-    function StepIllustration({media,nodes,caption,note,onOpen}){
-      return <div className="step-illustration"><figure>{media==='picture-result'?<RunComparison onOpen={onOpen}/>:<MediaButton id={media} onOpen={onOpen}/>}<figcaption>{caption}</figcaption></figure><aside className="step-diagram" aria-label="运行逻辑图解"><h4>运行逻辑</h4><ol>{nodes.map((node,index)=><li key={node}>{index>0&&<Icon name="down"/>}<span>{node}</span></li>)}</ol>{note&&<p className="diagram-note">{note}</p>}</aside></div>;
+    function StepIllustration({media,caption,onOpen}){
+      return <figure className="step-illustration"><MediaButton id={media} onOpen={onOpen}/><figcaption>{caption}</figcaption></figure>;
     }
 
     const JOURNEY_LABELS=['读取画布','规划工具','人工确认','执行编辑','结果导出'];
@@ -159,7 +159,7 @@
         if(top<64)container.current.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
       }
       return <div className={'journey-reader'+(expanded?' is-expanded':'')} ref={container}>
-        <div className="journey-toolbar"><p>{expanded?'完整运行过程':'逐步看一次编辑'}</p><button type="button" className="journey-mode" aria-expanded={expanded} aria-controls="journey-panels" onClick={()=>{setExpanded(value=>!value);container.current.scrollIntoView({block:'start',behavior:'instant'});}}>{expanded?'收起为逐步阅读':'展开全部步骤'}<Icon name={expanded?'up':'down'}/></button></div>
+        <div className="journey-toolbar"><h3>运行步骤</h3><button type="button" className="journey-mode" aria-expanded={expanded} aria-controls="journey-panels" onClick={()=>{setExpanded(value=>!value);container.current.scrollIntoView({block:'start',behavior:'instant'});}}>{expanded?'收起步骤':'展开全部步骤'}<Icon name={expanded?'up':'down'}/></button></div>
         {!expanded&&<div className="journey-tabs" role="tablist" aria-label="修图运行步骤" onKeyDown={keySelect} style={{'--step':active}}><span className="journey-indicator" aria-hidden="true"/>{JOURNEY_LABELS.map((label,index)=><button type="button" key={label} role="tab" id={'journey-tab-'+index} aria-selected={active===index} aria-controls={'journey-panel-'+index} tabIndex={active===index?0:-1} onClick={()=>select(index)}><span>{String(index+1).padStart(2,'0')}</span>{label}</button>)}</div>}
         <ol id="journey-panels" className="agent-journey">{panels.map((child,index)=>React.cloneElement(child,{id:'journey-panel-'+index,hidden:!expanded&&active!==index,role:expanded?undefined:'tabpanel','aria-labelledby':expanded?undefined:'journey-tab-'+index,tabIndex:expanded?undefined:0}))}</ol>
         {!expanded&&<div className="journey-footer"><button type="button" className="button" disabled={active===0} onClick={()=>advance(-1)}><Icon name="left"/>上一步</button><output aria-live="polite">{String(active+1).padStart(2,'0')} / 05<span className="sr-only"> · {JOURNEY_LABELS[active]}</span></output><button type="button" className="button primary" disabled={active===4} onClick={()=>advance(1)}>{active===4?'已到最后一步':'下一步'}<Icon name="right"/></button></div>}
@@ -170,27 +170,23 @@
       return <>
         <header className="case-head reveal-title"><h2><span className="title-phrase">从编辑，</span><span className="title-phrase">到规划与交付。</span></h2></header>
         <div className="case-columns">
-          <section className="reveal-copy"><h3>我主要做了什么</h3><p>我参与需求取舍、模型选择、界面反馈与功能验收，通过 AI 协作推进开发。</p><h3 className="purpose-heading">要解决什么问题</h3><p>把一句修图要求转成可确认的编辑步骤，保留手动调整、预览和导出的完整入口。</p></section>
-          <section className="case-focus reveal-copy"><h3>画布、图层与 AI 指令</h3><MediaButton id="picture-workbench" onOpen={openMedia}/></section>
+          <section className="reveal-copy"><h3>我怎么选布局</h3><p>对比三种方案后，我选了沉浸画布，让图片占据工作台中央。左边放常用工具，右边留给图层和 AI 指令，编辑时可以边看图边操作。</p></section>
+          <section className="case-focus reveal-copy" aria-label="工作台布局截图"><MediaButton id="picture-workbench" onOpen={openMedia}/></section>
         </div>
-        <ol className="build-path">
-          <li className="reveal-step"><span className="step-index" aria-hidden="true">01</span><div><h3>画布与图层</h3><p>素材上传、会话保存、裁剪调色与多图层编辑，支持历史回退和图片导出。</p></div></li>
-          <li className="reveal-step"><span className="step-index" aria-hidden="true">02</span><div><h3>规划与执行</h3><p>LangGraph 组织规划与校验，Pydantic 约束工具参数。确认计划后，由 Worker 处理任务并返回进度。</p></div></li>
-          <li className="reveal-step"><span className="step-index" aria-hidden="true">03</span><div><h3>本机交付</h3><p>连接接口、数据库、队列与图片存储，通过 Docker Compose 提供中文安装入口。</p></div></li>
-        </ol>
         <section className="agent-story" id="agent-process" aria-labelledby="agent-story-title">
-          <header className="case-head reveal-title"><h2 id="agent-story-title"><span className="title-phrase">一句要求，</span><span className="title-phrase">怎样变成一次编辑？</span></h2><p className="story-lead">以“将当前画布水平翻转”为例，沿着一次真实操作看输入、规划、确认和结果。</p></header>
+          <header className="case-head reveal-title"><h2 id="agent-story-title">一次水平翻转</h2></header>
+          <figure className="outcome-preview" aria-label="同一次水平翻转的前后对比"><RunComparison onOpen={openMedia}/></figure>
           <Journey>
-            <li><span className="journey-number">01</span><div><h3>读取正在编辑的画布</h3><p>先确认会话、画布尺寸和当前版本，收集候选素材、图层及已有选区。启用视觉分析时，把已保存图层合成预览交给模型，作为本轮修改的上下文。</p><StepIllustration media="picture-context" nodes={['已保存的编辑会话','读取尺寸、版本与图层','构成本轮规划上下文']} caption="看会话标题、左下角尺寸与修订，以及右侧图层面板。此图为修订2，展示下一轮规划读取的已保存状态。" note="上下文读取逻辑示意；界面截图展示可核对的会话字段。" onOpen={openMedia}/></div></li>
-            <li><span className="journey-number">02</span><div><h3>把要求转成工具步骤</h3><p>模型提出工具与参数；LangGraph 依次经过规划和校验。服务端再检查工具是否注册、参数格式、依赖关系和素材归属。当前最多规划 8 步，需要局部编辑时还要核对选区。</p><StepIllustration media="picture-parameters" nodes={['接收修改要求','模型提出工具与参数','校验参数及步骤依赖']} caption="展开实际计划的完整参数：operation 为 flip_horizontal，depends_on 为空。截图来自执行后保存的记录。" note="本例工具为 transform_canvas，参数检查通过后才进入可确认的计划。" onOpen={openMedia}/></div></li>
-            <li><span className="journey-number">03</span><div><h3>由人确认要执行什么</h3><p>页面展示实际步骤、参数和依赖，核对完整后再确认。参数校验通过，也需要检查模型是否漏掉要求；不合适时可以取消并重新描述。确认前不修改画布。</p><StepIllustration media="picture-plan" nodes={['待确认：0 / 1 步','核对工具、参数与目标','确认执行，或取消计划']} caption="看右侧“待你确认”和确认按钮：计划为0/1步，左下角画布仍是修订1。" note="此演示明确指定了翻转工具与参数；确认前保留原画布。" onOpen={openMedia}/></div></li>
-            <li><span className="journey-number">04</span><div><h3>按顺序推进，记录每一步</h3><p>翻转、裁剪和调色等本地工具直接保存编辑；生图、整图编辑等图片任务进入队列，由 Worker 处理并返回状态。每次推进核对预期版本，画布变化后停止剩余步骤。</p><StepIllustration media="picture-result" nodes={['核对预期画布版本','执行本地水平翻转','完成1 / 1步，保存修订2']} caption="同一次运行：步骤从 0/1 变为 1/1，画布修订从 1 更新为 2。" note="图片任务另走“队列 → Worker → 候选”分支；此处只展示本地翻转完成。" onOpen={openMedia}/></div></li>
-            <li><span className="journey-number">05</span><div><h3>检查结果，再决定保留</h3><p>本地修改进入编辑历史，可以撤销。图片任务完成后把结果加入候选区，用户再决定是否采用。最终按已保存的画布合成导出 PNG、JPG，或多尺寸 ZIP。</p><StepIllustration media="picture-export" nodes={['检查并保存当前画布','选择尺寸与文件格式','合成可见图层并下载']} caption="打开“导出成品”：本次面板选中原尺寸1200×800和PNG，下载入口与导出范围可直接核对。" note="此图展示导出设置；未采用的候选、选区标记和视口缩放不进入成品。" onOpen={openMedia}/></div></li>
+            <li><span className="journey-number">01</span><div><h3>读取画布</h3><p>读取会话、画布版本、图层和选区。启用视觉分析时，模型也会读取合成预览。</p><StepIllustration media="picture-context" caption="截图为修订 2，供下一轮规划读取。" onOpen={openMedia}/></div></li>
+            <li><span className="journey-number">02</span><div><h3>生成工具计划</h3><p>模型提出工具与参数，服务端校验参数、依赖与素材归属。</p><StepIllustration media="picture-parameters" caption="运行记录：操作为 flip_horizontal，无依赖步骤。" onOpen={openMedia}/></div></li>
+            <li><span className="journey-number">03</span><div><h3>确认执行</h3><p>核对步骤和参数后再执行。确认前不修改画布。</p><StepIllustration media="picture-plan" caption="待确认：0 / 1 步，画布仍为修订 1。" onOpen={openMedia}/></div></li>
+            <li><span className="journey-number">04</span><div><h3>执行编辑</h3><p>本地翻转直接保存。生图等异步任务由 Worker 处理；画布版本变化会中止旧计划。</p><StepIllustration media="picture-result" caption="已完成 1 / 1 步，画布更新至修订 2。" onOpen={openMedia}/></div></li>
+            <li><span className="journey-number">05</span><div><h3>检查并导出</h3><p>修改可撤销，生成结果可选用。按已保存的画布导出 PNG、JPG 或 ZIP。</p><StepIllustration media="picture-export" caption="本次选择原尺寸 1200 × 800，导出 PNG。" onOpen={openMedia}/></div></li>
           </Journey>
           <details className="agent-details" onToggle={()=>window.ScrollTrigger?.refresh()}><summary>画布变了、执行中断了，会怎样？</summary><div className="agent-detail-grid"><section><h3>版本变化</h3><p>规划和执行绑定画布版本。中途手动修改后，旧计划停止推进，避免用旧上下文继续编辑。</p></section><section><h3>任务中断</h3><p>已提交的图片任务保留编号。符合恢复条件时读取原结果或查询原任务；本地失败步骤回滚后，可明确选择重试该步。</p></section><section><h3>取消与撤销</h3><p>取消会停止后续步骤，已完成的编辑仍保留；已提交的图片任务可能继续。需要恢复画布时使用撤销。</p></section></div></details>
         </section>
-        <div className="release-row reveal-copy"><div><h3>下载本机版本</h3><p id="picture-install-note">Windows x64 · 需 Docker Desktop</p></div><ExternalLink className="button primary" href="https://github.com/nigu666/ai-picture-editor/releases/latest">下载体验</ExternalLink><ExternalLink className="text-link" href="https://github.com/nigu666/ai-picture-editor/releases/tag/v0.1.0">版本说明 · v0.1.0</ExternalLink></div>
-        <details className="project-notes" onToggle={()=>window.ScrollTrigger?.refresh()}><summary>安装与许可</summary><div><p>当前提供本机使用版本。云端 AI 需自行配置阿里云百炼北京地域密钥、网络和模型权限，调用可能产生费用。静态作品集不提供在线修图服务，也不保存模型密钥。</p><p>学习参考编程导航 AI 修图智能体教程；本项目自行实现部分采用 MIT 许可，第三方框架、服务与模型保留各自授权。</p></div></details>
+        <div className="release-row reveal-copy"><div><h3>本机安装</h3><p id="picture-install-note">Windows x64 · 需 Docker Desktop<br/>云端 AI 需自备阿里云百炼密钥</p></div><ExternalLink className="button primary" href="https://github.com/nigu666/ai-picture-editor/releases/latest">下载 Windows 本机版</ExternalLink><ExternalLink className="text-link" href="https://github.com/nigu666/ai-picture-editor/releases/tag/v0.1.0">版本说明</ExternalLink></div>
+        <details className="project-notes" onToggle={()=>window.ScrollTrigger?.refresh()}><summary>使用条件与许可</summary><div><p>作品集不提供在线修图。云端 AI 需要百炼北京地域的模型权限，调用可能产生费用。</p><p>学习参考编程导航 AI 修图智能体教程。自行实现部分采用 MIT 许可，第三方组件按各自许可使用。</p></div></details>
       </>;
     }
 
@@ -233,14 +229,14 @@
       return <>
         <header className="case-head reveal-title"><h2><span className="title-phrase">知识问答和业务查询，</span><br className="mobile-break"/><span className="title-phrase">各走对应的流程。</span></h2></header>
         <div className="case-columns">
-          <section className="reveal-copy"><h3>我的工作</h3><p>整理养殖资料，配置 RAG 检索、提示词与工作流；提取查询参数，映射设备 ID，处理已有业务接口的返回与异常分支。</p></section>
-          <section className="reveal-copy"><h3>业务流程</h3><p>知识问题进入检索回答，设备问题进入工具调用。匹配到多个设备时，先追问编号或池体，再继续查询。</p></section>
+          <section className="reveal-copy"><h3>我参与</h3><p>整理养殖资料，配置 Dify 和 RAG，处理设备 ID 映射与接口异常。</p></section>
+          <section className="reveal-copy"><h3>业务流程</h3><p>知识问答走检索，设备查询走已有接口。下方为历史运行记录。</p></section>
         </div>
         <DifyExplorer openMedia={openMedia}/>
         <div className="evidence-tools"><div className="filters" role="group" aria-label="筛选技术证据">{FILTERS.map(item=><button className="filter" type="button" key={item.id} aria-pressed={filter===item.id} onClick={()=>setFilter(item.id)}>{item.label}</button>)}</div><span className="evidence-count" aria-live="polite">{visibleMedia.length} 项证据</span></div>
-        <div className="evidence-grid" key={filter}>{visibleMedia.map(item=><article className="evidence-item" key={item.id}><MediaButton id={item.id} onOpen={openMedia}/><h3>{item.title}</h3><p>{item.caption}</p></article>)}</div>
+        <div className="evidence-grid" key={filter}>{visibleMedia.map(item=><article className="evidence-item" key={item.id}><MediaButton id={item.id} onOpen={openMedia}/><h3>{item.title}</h3></article>)}</div>
         <section className="mobile-section">
-          <div className="mobile-copy reveal-copy"><h3>移动端 AI 入口</h3><p>完成 AI 入口、对话面板、消息状态与接口异常反馈，参与现有 Vue2 页面的迁移适配和接口联调。</p><p>移动端为交互原型，在线服务不可用时会显示异常提示。</p><ExternalLink href="../zhihui-shuichan-jiaohu-yuanxing/智慧水产设备管理助手/">打开移动端原型</ExternalLink></div>
+          <div className="mobile-copy reveal-copy"><h3>移动端 AI 对话原型</h3><p>完成对话入口、消息状态与异常提示，参与 Vue2 页面迁移和接口联调。</p><ExternalLink href="../zhihui-shuichan-jiaohu-yuanxing/智慧水产设备管理助手/">打开移动端原型</ExternalLink></div>
           <div className="mobile-visuals"><MediaButton id="mobile-home" onOpen={openMedia}/><MediaButton id="mobile-chat" onOpen={openMedia}/></div>
         </section>
       </>;
@@ -262,8 +258,7 @@
       return <>
         <header className="case-head reveal-title"><h2><span className="title-phrase">让监控信息</span><span className="title-phrase">更容易找到。</span></h2></header>
         <div className="case-columns">
-          <section className="reveal-copy"><h3>负责内容</h3><p>界面布局、图表交互、视频墙与场景切换，组织水质、设备、告警和监控信息。</p></section>
-          <section className="reveal-copy"><h3>页面与交互</h3><p>围绕数据驾驶舱、视频墙和数字孪生场景，完成信息分组、图表交互与场景切换等原型展示。</p></section>
+          <section className="reveal-copy"><h3>负责内容</h3><p>设计驾驶舱和视频墙布局、图表交互及数字孪生场景切换，集中呈现水质、设备与告警。</p></section>
         </div>
         <div className="twin-visuals"><figure className="twin-main"><MediaButton id="dashboard" onOpen={openMedia}/></figure><div className="twin-support"><MediaButton id="twin-scene" onOpen={openMedia}/><MediaButton id="video" onOpen={openMedia}/></div></div>
         <div className="actions"><ExternalLink className="button primary" href="../zhihui-shuichan-jiaohu-yuanxing/渔立方数据驾驶舱/">打开数据驾驶舱</ExternalLink><ExternalLink href="../zhihui-shuichan-jiaohu-yuanxing/渔立方数字孪生养殖系统/">打开监控原型</ExternalLink></div>
@@ -297,7 +292,7 @@
     }
 
     function SectionNav({project}){
-      const items=[{id:'case-study',label:'项目介绍'},...(project==='picture'?[{id:'agent-process',label:'运行图解'}]:project==='dify'?[{id:'dify-process',label:'处理分支'}]:[]),{id:'skills',label:'成果与实现'},{id:'contact',label:'联系'}];
+      const items=[{id:'case-study',label:'项目介绍'},...(project==='picture'?[{id:'agent-process',label:'运行图解'}]:project==='dify'?[{id:'dify-process',label:'处理分支'}]:[]),{id:'skills',label:'技术实践'},{id:'contact',label:'联系'}];
       const [active,setActive]=React.useState('case-study');
       React.useEffect(()=>{
         let frame=0;
@@ -324,14 +319,16 @@
       const [filter,setFilter]=React.useState("all"),[lightbox,setLightbox]=React.useState(null);
       const scope=React.useRef(null),initial=React.useRef(true);
       const touchStart=React.useRef(null),suppressClickUntil=React.useRef(0);
-      const project=PROJECTS[selected],cover=mediaById(project.media);
+      const project=PROJECTS[selected];
+      const picture=project.id==="picture";
+      const cover=mediaById(picture?"picture-plan":project.media);
       const visibleMedia=filter==="all"?ENGINEERING_MEDIA:ENGINEERING_MEDIA.filter(item=>item.group===filter);
 
       function selectProject(index,focus=false){
         if(index!==selected){setDirection(index>selected?1:-1);setSelected(index);setFilter("all");}
         const url=new URL(location.href);
         url.searchParams.set("project",PROJECTS[index].id);
-        url.hash="work="+PROJECTS[index].id;
+        url.hash="catalog";
         history.replaceState(null,"",url);
         if(focus)document.getElementById("project-tab-"+PROJECTS[index].id)?.focus({preventScroll:true});
       }
@@ -358,10 +355,6 @@
         if(event.key==="End")next=PROJECTS.length-1;
         if(next!==undefined){event.preventDefault();selectProject(next,true);}
       }
-      function showCase(index){
-        selectProject(index);
-        requestAnimationFrame(()=>document.getElementById('case-study')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
-      }
       function openMedia(id,trigger){
         const item=mediaById(id);
         const items=ENGINEERING_MEDIA.some(media=>media.id===id)?(visibleMedia.some(media=>media.id===id)?visibleMedia:ENGINEERING_MEDIA):MEDIA.filter(media=>media.group===item.group);
@@ -377,8 +370,16 @@
         return()=>window.removeEventListener("hashchange",onHash);
       },[]);
       React.useEffect(()=>{
-        const legacy=PROJECTS.some(item=>location.hash==="#"+item.section);
-        if(initial.current&&legacy)requestAnimationFrame(()=>document.getElementById(project.section)?.scrollIntoView());
+        const legacy=location.hash==="#work="+project.id;
+        if(initial.current&&(legacy||location.hash==="#"+project.section)){
+          if(legacy){
+            const url=new URL(location.href);
+            url.searchParams.set("project",project.id);
+            url.hash=project.section;
+            history.replaceState(history.state,"",url);
+          }
+          document.getElementById(project.section)?.scrollIntoView({block:"start",behavior:"instant"});
+        }
         initial.current=false;
       },[selected]);
       React.useEffect(()=>{
@@ -415,13 +416,18 @@
               <section className="showcase" id="catalog" aria-label="作品放映厅">
                 <div id="showcase-panel" role="tabpanel" aria-labelledby={"project-tab-"+project.id} tabIndex="0">
                   <div className={"stage stage-"+project.id} onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={()=>{touchStart.current=null;}} onTouchMove={event=>{if(event.touches.length!==1)touchStart.current=null;}}>
-                    <button type="button" className="stage-screen" aria-label={"放大查看"+cover.title} aria-haspopup="dialog" onClick={event=>{if(Date.now()<suppressClickUntil.current){event.preventDefault();return;}openMedia(project.media,event.currentTarget);}}><img className="stage-artwork" style={{"--enter-x":direction*28+"px"}} key={project.id} src={cover.src} alt={cover.alt} fetchPriority="high" draggable="false"/></button>
+                    <button type="button" className="stage-screen" aria-label={"放大查看"+cover.title} aria-haspopup="dialog" onClick={event=>{if(Date.now()<suppressClickUntil.current){event.preventDefault();return;}openMedia(cover.id,event.currentTarget);}}>
+                      {picture ? <>
+                        <span className="picture-cover-canvas"><img src={cover.src} alt="" fetchPriority="high" draggable="false"/></span>
+                        <span className="picture-cover-plan"><img src={cover.src} alt="" draggable="false"/></span>
+                      </> : <img className="stage-artwork" style={{"--enter-x":direction*28+"px"}} key={project.id} src={cover.src} alt={cover.alt} fetchPriority="high" draggable="false"/>}
+                    </button>
                     <button type="button" className="stage-step stage-previous" aria-label="上一个作品" onClick={()=>stepProject(-1)}><Icon name="left"/></button>
                     <button type="button" className="stage-step stage-next" aria-label="下一个作品" onClick={()=>stepProject(1)}><Icon name="right"/></button>
-                    <button type="button" className="stage-zoom" onClick={event=>openMedia(project.media,event.currentTarget)} aria-label={"放大"+project.name+"画面"}><Icon name="zoom"/><span>放大画面</span></button>
+                    <button type="button" className="stage-zoom" onClick={event=>openMedia(cover.id,event.currentTarget)} aria-label={"放大"+project.name+"画面"} title="放大画面"><Icon name="zoom"/>{picture&&<span>放大画面</span>}</button>
                     <output className="stage-position" aria-label="当前作品" aria-live="polite"><span>{String(selected+1).padStart(2,'0')}</span><span aria-hidden="true"> / </span><span>{String(PROJECTS.length).padStart(2,'0')}</span><span className="sr-only"> · {project.name}</span></output>
                   </div>
-                  <div className="project-caption" key={project.id}><div><h2 id="current-project">{project.name}</h2><p className="project-kind">{project.kind}</p></div><div className="project-description"><p>{project.id==="picture"?<><span className="keep">自然语言规划修图，</span><span className="keep">画布编辑、预览与导出。</span></>:project.description}</p></div><a className="button primary project-cta" href="#case-study">查看项目<Icon name="down"/></a></div>
+                  <div className="project-caption" key={project.id}><h2 id="current-project">{project.name}</h2><div className="project-description"><p>{project.description}</p></div><a className="button primary project-cta" href={"#"+project.section}>查看项目<Icon name="down"/></a></div>
                 </div>
                 <div className="project-picker" role="tablist" aria-label="选择作品" style={{"--active":selected,"--column":selected%2,"--row":Math.floor(selected/2)}} onKeyDown={onProjectKey}>
                   <span className="picker-indicator" aria-hidden="true"/>
@@ -438,10 +444,10 @@
                 {project.id==="twin"&&<TwinCase openMedia={openMedia}/>}
               </div></article>
 
-              <section className="expertise" id="skills" aria-labelledby="skills-title"><header className="reveal-title"><h2 id="skills-title">成果与实现</h2></header><div className="skill-rows">
-                <article className="skill-row reveal-copy"><div className="practice-title"><span aria-hidden="true">01</span><h3>修图工作台</h3></div><div><p>画布与图层编辑、可确认的 AI 计划、异步任务和图片导出，提供 Windows 本机安装包。</p><button type="button" className="practice-link" onClick={()=>showCase(0)}>看修图项目<Icon name="right"/></button></div></article>
-                <article className="skill-row reveal-copy"><div className="practice-title"><span aria-hidden="true">02</span><h3>业务 AI 助手</h3></div><div><p>Dify 工作流连接知识检索与已有业务接口，覆盖知识问答、设备查询、水质分析和异常反馈。</p><button type="button" className="practice-link" onClick={()=>showCase(1)}>看水产 AI 实践<Icon name="right"/></button></div></article>
-                <article className="skill-row reveal-copy"><div className="practice-title"><span aria-hidden="true">03</span><h3>交互与可视化</h3></div><div><p>移动端与 Web 交互原型覆盖设备、生产、报修和监控场景，展示页面状态联动与业务操作流程。</p><button type="button" className="practice-link" onClick={()=>showCase(2)}>看交互原型<Icon name="right"/></button></div></article>
+              <section className="expertise" id="skills" aria-labelledby="skills-title"><header className="reveal-title"><h2 id="skills-title">技术与实践</h2></header><div className="skill-rows">
+                <article className="skill-row reveal-copy"><h3>修图工作台</h3><p>React / Konva 画布、LangGraph 规划、FastAPI 接口与 Redis 异步任务。</p></article>
+                <article className="skill-row reveal-copy"><h3>业务 AI 助手</h3><p>Dify 工作流、RAG 知识检索与业务 API 集成。</p></article>
+                <article className="skill-row reveal-copy"><h3>交互原型</h3><p>表单与状态联动、图表交互、业务页面迁移。</p></article>
               </div></section>
               <section className="contact" id="contact" aria-labelledby="contact-title"><h2 id="contact-title">聊聊项目，<br/>也聊聊机会。</h2><div className="contact-links"><a className="contact-email" title="打开默认邮件应用" href="mailto:3077602965@qq.com?subject=AI%E5%BA%94%E7%94%A8%E5%B7%A5%E7%A8%8B%E5%B8%88%E4%BD%9C%E5%93%81%E9%9B%86%E8%81%94%E7%B3%BB"><Icon name="mail"/>3077602965@qq.com</a><div className="contact-more"><ExternalLink className="contact-other" href="https://github.com/nigu666">GitHub 主页</ExternalLink><ExternalLink className="contact-other" href="../zhihui-shuichan-jiaohu-yuanxing/">更多交互作品</ExternalLink></div></div></section>
             </main>
