@@ -1,4 +1,5 @@
 
+    const MOBILE_DEMO_URL = "../zhihui-shuichan-jiaohu-yuanxing/智慧水产设备管理助手/?v=20261130";
     const MEDIA = [
       {id:"workflow",group:"workflow",title:"Dify Workflow",src:"assets/01_Dify_Workflow_脱敏.png",alt:"智慧水产 AI 助手的 Dify 完整工作流，接口地址已脱敏",caption:"意图分类后进入不同业务分支；知识检索与设备工具调用各自展开。"},
       {id:"rag",group:"rag",title:"知识库与检索配置",src:"assets/02_Dify_RAG检索配置_脱敏.png",alt:"Dify 知识库的高质量索引、Embedding、混合检索与 Rerank 配置",caption:"领域资料经过分段与索引，通过混合检索和 Rerank 选择相关知识片段。"},
@@ -6,8 +7,8 @@
       {id:"not-found",group:"api",title:"设备不存在的分支",src:"assets/03_API_NOT_FOUND_真实截图.png",alt:"查询不存在的 ABC 设备时，Dify 工作流进入 NOT_FOUND 分支",caption:"设备检索为空时进入 NOT_FOUND 分支，明确反馈未找到对应设备。"},
       {id:"water",group:"api",title:"业务数据与水质分析",src:"assets/03_水质分析_脱敏.png",alt:"读取水质业务数据后的分析回答，包含液位、pH 和缺失温度数据的提示",caption:"读取传感器返回数据后分析，并保留数据缺失时无法评估的提示。"},
       {id:"qa",group:"rag",title:"知识问答与引用",src:"assets/02_RAG_知识问答_真实截图.png",alt:"溶解氧知识问答的运行截图，回答保留领域知识库引用",caption:"根据检索上下文解释领域知识，并保留知识来源引用。"},
-      {id:"mobile-home",group:"mobile",title:"移动端 AI 入口",src:"assets/mobile-ai-assistant/05_移动端AI落地全景.png",alt:"智慧水产移动端业务首页与 AI 助手入口",caption:"AI 入口融入水质监测、知识库和设备管理的移动端业务环境。"},
-      {id:"mobile-chat",group:"mobile",title:"移动端对话界面",src:"assets/mobile-ai-assistant/02_AI对话页面.png",alt:"智慧水产移动端 AI 助手对话页面、消息输入和发送操作",caption:"移动端对话界面与消息交互；该画面不作为成功调用真实服务的证据。"},
+      {id:"mobile-home",group:"mobile",title:"设备管理助手首页",src:"assets/mobile-ai-assistant/demo-home-20261130.png",alt:"新版智慧水产首页，包含工厂与系统、水质读数、设备列表和待处理告警入口",caption:"首页可按工厂与系统查看水质样例，并直接进入趋势、设备列表和待处理告警。"},
+      {id:"mobile-water",group:"mobile",title:"近12小时水质趋势",src:"assets/mobile-ai-assistant/demo-water-20261130.png",alt:"新版水质分析页，展示指标曲线、10分钟采样点、期间统计和AI底栏",caption:"在过去12小时的示例数据中切换指标、查看每10分钟的采样点，并对照最高、最低和平均值。"},
       {id:"dashboard",group:"twin",title:"养殖监控数据驾驶舱",src:"assets/05_渔立方_Dashboard_真实项目.png",alt:"渔立方数字孪生养殖监控 Dashboard，展示水质、鱼情、设备状态与告警",caption:"水质、鱼情、设备与告警的页面信息层级和数据可视化原型。"},
       {id:"twin-scene",group:"twin",title:"数字孪生场景页面",src:"assets/05_渔立方_数字孪生场景_真实项目.png",alt:"渔立方养殖场数字孪生场景页面，部分业务信息已遮盖",caption:"数字孪生场景的页面与交互原型展示。"},
       {id:"video",group:"twin",title:"监控场景与视频界面",src:"assets/05_渔立方_监控画面_真实项目.png",alt:"渔立方养殖设备监控场景画面",caption:"监控场景界面素材，用于视频墙、全屏和轮巡等交互原型展示。"}
@@ -93,7 +94,7 @@
 
     const PROJECTS = [
       {id:"picture",section:"picture-editor",name:"AI 修图智能体",kind:"个人项目 · AI 协作开发",description:"用一句话提出修图要求，核对 AI 计划后再编辑、导出。",technical:"FastAPI 提供接口，Redis 与 ARQ Worker 处理异步任务。",media:"picture-workbench",icon:"image",url:"https://github.com/nigu666/ai-picture-editor",linkLabel:"项目源码"},
-      {id:"dify",section:"evidence",name:"智慧水产 AI 助手",kind:"实习实践 · Dify / RAG",description:"知识问答、设备查询，接入已有业务 API。",technical:"Dify 组织检索与工作流，按问题类型调用知识库或业务接口。",media:"workflow",icon:"workflow",url:"../zhihui-shuichan-jiaohu-yuanxing/智慧水产设备管理助手/",linkLabel:"移动端原型"},
+      {id:"dify",section:"evidence",name:"智慧水产 AI 助手",kind:"实习实践 · Dify / RAG",description:"水质监测、设备查询与告警处理，配合 AI 助手完成日常值班任务。",technical:"Dify 组织检索与工作流，按问题类型调用知识库或业务接口。",media:"mobile-home",icon:"workflow",url:MOBILE_DEMO_URL,linkLabel:"体验新版移动端"},
       {id:"web",section:"web-detail",name:"Web 交互原型",kind:"实习实践 · 业务与交互",description:"设备、生产与报修业务的页面和流程。",technical:"梳理业务字段、页面状态与跨模块交互，参与页面迁移适配。",media:"web-overview",icon:"layout",url:"../zhihui-shuichan-jiaohu-yuanxing/智慧增殖站综合看板/",linkLabel:"打开 Web 原型"},
       {id:"twin",section:"twin-detail",name:"数据可视化",kind:"实习实践 · 监控与数字孪生原型",description:"养殖监控、图表交互与数字孪生原型。",technical:"组织水质、设备、告警和监控信息，呈现图表与场景交互。",media:"dashboard",icon:"chart",url:"../zhihui-shuichan-jiaohu-yuanxing/渔立方数据驾驶舱/",linkLabel:"打开数据驾驶舱"}
     ];
@@ -235,9 +236,9 @@
         <DifyExplorer openMedia={openMedia}/>
         <div className="evidence-tools"><div className="filters" role="group" aria-label="筛选技术证据">{FILTERS.map(item=><button className="filter" type="button" key={item.id} aria-pressed={filter===item.id} onClick={()=>setFilter(item.id)}>{item.label}</button>)}</div><span className="evidence-count" aria-live="polite">{visibleMedia.length} 项证据</span></div>
         <div className="evidence-grid" key={filter}>{visibleMedia.map(item=><article className="evidence-item" key={item.id}><MediaButton id={item.id} onOpen={openMedia}/><h3>{item.title}</h3></article>)}</div>
-        <section className="mobile-section">
-          <div className="mobile-copy reveal-copy"><h3>移动端 AI 对话原型</h3><p>完成对话入口、消息状态与异常提示，参与 Vue2 页面迁移和接口联调。</p><ExternalLink href="../zhihui-shuichan-jiaohu-yuanxing/智慧水产设备管理助手/">打开移动端原型</ExternalLink></div>
-          <div className="mobile-visuals"><MediaButton id="mobile-home" onOpen={openMedia}/><MediaButton id="mobile-chat" onOpen={openMedia}/></div>
+        <section className="mobile-section" id="mobile-demo">
+          <div className="mobile-copy reveal-copy"><h3>移动端设备管理原型</h3><p>从首页切换工厂和系统，查看近12小时水质趋势、按名称或编号搜索设备，并体验告警处理。公开演示使用示例数据和本地问答。</p><ExternalLink href={MOBILE_DEMO_URL}>体验新版移动端</ExternalLink></div>
+          <div className="mobile-visuals"><MediaButton id="mobile-home" onOpen={openMedia}/><MediaButton id="mobile-water" onOpen={openMedia}/></div>
         </section>
       </>;
     }
@@ -420,7 +421,11 @@
                       {picture ? <>
                         <span className="picture-cover-canvas"><img src={cover.src} alt="" fetchPriority="high" draggable="false"/></span>
                         <span className="picture-cover-plan"><img src={cover.src} alt="" draggable="false"/></span>
-                      </> : <img className="stage-artwork" style={{"--enter-x":direction*28+"px"}} key={project.id} src={cover.src} alt={cover.alt} fetchPriority="high" draggable="false"/>}
+                      </> : project.id === "dify" ? (
+                        <span className="stage-mobile-shots">
+                          {[cover, mediaById("mobile-water")].map(item => <img key={item.id} src={item.src} alt={item.alt} draggable="false"/>)}
+                        </span>
+                      ) : <img className="stage-artwork" style={{"--enter-x":direction*28+"px"}} key={project.id} src={cover.src} alt={cover.alt} fetchPriority="high" draggable="false"/>}
                     </button>
                     <button type="button" className="stage-step stage-previous" aria-label="上一个作品" onClick={()=>stepProject(-1)}><Icon name="left"/></button>
                     <button type="button" className="stage-step stage-next" aria-label="下一个作品" onClick={()=>stepProject(1)}><Icon name="right"/></button>

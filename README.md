@@ -13,7 +13,7 @@
 | 项目 | 展示内容 | 入口 |
 | --- | --- | --- |
 | AI 修图智能体 | 图层与本地编辑、可确认的 AI 计划、异步任务；五步运行图解与前后画面对比 | [案例与图解](https://nigu666.github.io/ai-application-engineer-portfolio/?project=picture#picture-editor) · [源码](https://github.com/nigu666/ai-picture-editor) · [v0.1.0 安装包](https://github.com/nigu666/ai-picture-editor/releases/tag/v0.1.0) |
-| 智慧水产 AI 助手 | Dify / RAG、已有业务 API 集成；知识问答、设备查询、未找到设备与水质分析四类处理分支 | [处理分支与证据](https://nigu666.github.io/ai-application-engineer-portfolio/?project=dify#evidence) |
+| 智慧水产 AI 助手 | 移动端设备管理演示，以及 Dify / RAG 和已有业务 API 的四类处理分支 | [新版移动端演示](https://nigu666.github.io/zhihui-shuichan-jiaohu-yuanxing/智慧水产设备管理助手/?v=20261130) · [处理分支与证据](https://nigu666.github.io/ai-application-engineer-portfolio/?project=dify#evidence) |
 | 智慧增殖放流站 Web 原型 | 业务字段、状态操作、页面迁移与跨模块异常工单衔接 | [原型作品集](https://nigu666.github.io/zhihui-shuichan-jiaohu-yuanxing/) |
 | 数字孪生养殖监控 | 数据驾驶舱布局、图表、视频墙与场景切换等交互原型 | [页面与职责](https://nigu666.github.io/ai-application-engineer-portfolio/#twin-detail) |
 
@@ -43,7 +43,7 @@
 
 **智慧水产 AI 助手**展示通过 Dify 参与的资料整理与 RAG 配置、意图分类、参数提取、设备 ID 映射、已有业务接口调用、JSON 返回处理及异常分支。知识问答引用检索内容，设备与水质数据来自已有业务 API，截图不代表商业规模或性能指标。
 
-移动端是交互原型，服务不可用时展示网络异常，该画面不作为真实服务成功调用的证据。Web 与数字孪生案例的职责集中于页面、交互原型和迁移适配，未表述为本人开发完整生产后端、数字孪生引擎或训练识别模型。
+移动端公开演示使用示例数据和本地问答。上方 Dify 截图为既有运行证据。Web 与数字孪生案例的职责集中于页面、交互原型和迁移适配，未表述为本人开发完整生产后端、数字孪生引擎或训练识别模型。
 
 ## 本地预览
 
