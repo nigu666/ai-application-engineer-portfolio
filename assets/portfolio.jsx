@@ -1,5 +1,6 @@
 
     const MOBILE_DEMO_URL = "../zhihui-shuichan-jiaohu-yuanxing/智慧水产设备管理助手/?v=20261130";
+    const WEB_DEMO_URL = "../zhihui-shuichan-jiaohu-yuanxing/智慧增殖站综合看板/?v=20261202";
     const MEDIA = [
       {id:"workflow",group:"workflow",title:"Dify Workflow",src:"assets/01_Dify_Workflow_脱敏.png",alt:"智慧水产 AI 助手的 Dify 完整工作流，接口地址已脱敏",caption:"意图分类后进入不同业务分支；知识检索与设备工具调用各自展开。"},
       {id:"rag",group:"rag",title:"知识库与检索配置",src:"assets/02_Dify_RAG检索配置_脱敏.png",alt:"Dify 知识库的高质量索引、Embedding、混合检索与 Rerank 配置",caption:"领域资料经过分段与索引，通过混合检索和 Rerank 选择相关知识片段。"},
@@ -90,12 +91,16 @@
     }
 
 
-    MEDIA.push({id:"web-overview",group:"web",title:"智慧增殖站综合看板",src:"assets/web-prototype/overview.png",alt:"智慧增殖站 Web 交互原型中的综合看板与业务模块",caption:"已有 Web 原型的综合看板，展示页面布局、筛选与业务模块入口。"});
+    MEDIA.push(
+      {id:"web-overview",group:"web",title:"综合看板",src:"assets/web-prototype/overview.png?v=20261202",alt:"智慧增殖站管理系统的综合看板与侧边导航",caption:"从综合看板查看站点运行概况，并进入生产、设备及物料模块。"},
+      {id:"web-production",group:"web",title:"生产批次管理",src:"assets/web-prototype/production-batch.png",alt:"生产批次管理页面的查询区和批次列表",caption:"在生产批次页面按条件筛选记录，并查看批次状态。"},
+      {id:"web-maintenance",group:"web",title:"维修工单",src:"assets/web-prototype/maintenance-orders.png",alt:"维修工单页面的查询区、状态标签和工单列表",caption:"维修工单按状态流转，验收后可以提交维修经验。"}
+    );
 
     const PROJECTS = [
       {id:"picture",section:"picture-editor",name:"AI 修图智能体",kind:"个人项目 · AI 协作开发",description:"用一句话提出修图要求，核对 AI 计划后再编辑、导出。",technical:"FastAPI 提供接口，Redis 与 ARQ Worker 处理异步任务。",media:"picture-workbench",icon:"image",url:"https://github.com/nigu666/ai-picture-editor",linkLabel:"项目源码"},
       {id:"dify",section:"evidence",name:"智慧水产 AI 助手",kind:"实习实践 · Dify / RAG",description:"水质监测、设备查询与告警处理，配合 AI 助手完成日常值班任务。",technical:"Dify 组织检索与工作流，按问题类型调用知识库或业务接口。",media:"mobile-home",icon:"workflow",url:MOBILE_DEMO_URL,linkLabel:"体验新版移动端"},
-      {id:"web",section:"web-detail",name:"Web 交互原型",kind:"实习实践 · 业务与交互",description:"设备、生产与报修业务的页面和流程。",technical:"梳理业务字段、页面状态与跨模块交互，参与页面迁移适配。",media:"web-overview",icon:"layout",url:"../zhihui-shuichan-jiaohu-yuanxing/智慧增殖站综合看板/",linkLabel:"打开 Web 原型"},
+      {id:"web",section:"web-detail",name:"智慧增殖站管理系统",kind:"实习实践 · Web 管理端原型",description:"查看站点运行概况，管理生产批次、设备维修与物料出入库。",technical:"梳理业务字段和跨模块流程，统一查询、列表、详情和表单交互。",media:"web-overview",icon:"layout",url:WEB_DEMO_URL,linkLabel:"打开管理系统演示"},
       {id:"twin",section:"twin-detail",name:"数据可视化",kind:"实习实践 · 监控与数字孪生原型",description:"养殖监控、图表交互与数字孪生原型。",technical:"组织水质、设备、告警和监控信息，呈现图表与场景交互。",media:"dashboard",icon:"chart",url:"../zhihui-shuichan-jiaohu-yuanxing/渔立方数据驾驶舱/",linkLabel:"打开数据驾驶舱"}
     ];
 
@@ -243,7 +248,7 @@
       </>;
     }
 
-    function WebCase(){
+    function WebCase({openMedia}){
       return <>
         <header className="case-head reveal-title"><h2><span className="title-phrase">把业务关系，</span><span className="title-phrase">整理成</span><span className="title-phrase">能操作的页面。</span></h2></header>
         <div className="case-columns">
@@ -251,7 +256,8 @@
           <section className="reveal-copy"><h3>联动问题怎么处理</h3><p>针对维修工单与经验库记录不一致的问题，统一业务 ID，补充状态判断和提交校验，让维修记录、经验提交与审核结果能够对应。</p></section>
         </div>
         <div className="business-flow"><h3>异常处理流程</h3><ol><li className="reveal-step">巡检异常</li><li aria-hidden="true"><Icon name="right"/></li><li className="reveal-step">报修</li><li aria-hidden="true"><Icon name="right"/></li><li className="reveal-step">维修工单</li></ol></div>
-        <div className="actions"><ExternalLink className="button primary" href="../zhihui-shuichan-jiaohu-yuanxing/智慧增殖站综合看板/">打开 Web 原型</ExternalLink><ExternalLink href="https://github.com/nigu666/zhihui-shuichan-jiaohu-yuanxing">原型仓库</ExternalLink></div>
+        <div className="evidence-grid">{MEDIA.filter(item=>item.group==="web").map(item=><article className="evidence-item" key={item.id}><MediaButton id={item.id} onOpen={openMedia}/><h3>{item.title}</h3></article>)}</div>
+        <div className="actions"><ExternalLink className="button primary" href={WEB_DEMO_URL}>打开管理系统演示</ExternalLink><ExternalLink href="https://github.com/nigu666/zhihui-shuichan-jiaohu-yuanxing">原型仓库</ExternalLink></div>
       </>;
     }
 
@@ -445,7 +451,7 @@
                 <div className="case-top"><p>{project.name}</p><ExternalLink className="text-link" href={project.url}>{project.linkLabel}</ExternalLink></div>
                 {project.id==="picture"&&<PictureCase openMedia={openMedia}/>}
                 {project.id==="dify"&&<DifyCase filter={filter} setFilter={setFilter} visibleMedia={visibleMedia} openMedia={openMedia}/>}
-                {project.id==="web"&&<WebCase/>}
+                {project.id==="web"&&<WebCase openMedia={openMedia}/>}
                 {project.id==="twin"&&<TwinCase openMedia={openMedia}/>}
               </div></article>
 

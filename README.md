@@ -4,7 +4,7 @@
 
 **[打开在线作品集 →](https://nigu666.github.io/ai-application-engineer-portfolio/)**
 
-**2026-11-30 页面更新** · [更新记录](CHANGELOG.md) · [上版归档 v2026.10.31](https://github.com/nigu666/ai-application-engineer-portfolio/releases/tag/v2026.10.31)
+**2026-12-02 页面更新** · [更新记录](CHANGELOG.md) · [上版归档 v2026.10.31](https://github.com/nigu666/ai-application-engineer-portfolio/releases/tag/v2026.10.31)
 
 作品集展示五步修图图解、同次执行前后对比和水产 AI 四类处理分支。修图应用的 Windows 安装包单独发布，当前版本为 **v0.1.0**。
 
@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | AI 修图智能体 | 图层与本地编辑、可确认的 AI 计划、异步任务；五步运行图解与前后画面对比 | [案例与图解](https://nigu666.github.io/ai-application-engineer-portfolio/?project=picture#picture-editor) · [源码](https://github.com/nigu666/ai-picture-editor) · [v0.1.0 安装包](https://github.com/nigu666/ai-picture-editor/releases/tag/v0.1.0) |
 | 智慧水产 AI 助手 | 移动端设备管理演示，以及 Dify / RAG 和已有业务 API 的四类处理分支 | [新版移动端演示](https://nigu666.github.io/zhihui-shuichan-jiaohu-yuanxing/智慧水产设备管理助手/?v=20261130) · [处理分支与证据](https://nigu666.github.io/ai-application-engineer-portfolio/?project=dify#evidence) |
-| 智慧增殖放流站 Web 原型 | 业务字段、状态操作、页面迁移与跨模块异常工单衔接 | [原型作品集](https://nigu666.github.io/zhihui-shuichan-jiaohu-yuanxing/) |
+| 智慧增殖站管理系统 | 生产批次、设备维修与物料管理原型，统一列表、详情及表单交互 | [项目案例](https://nigu666.github.io/ai-application-engineer-portfolio/?project=web#web-detail) · [在线演示](https://nigu666.github.io/zhihui-shuichan-jiaohu-yuanxing/智慧增殖站综合看板/?v=20261202) |
 | 数字孪生养殖监控 | 数据驾驶舱布局、图表、视频墙与场景切换等交互原型 | [页面与职责](https://nigu666.github.io/ai-application-engineer-portfolio/#twin-detail) |
 
 首页采用“项目放映厅”布局：真实作品画面配合浅青、暖杏和蓝紫渐变，切换作品时背景同步变化。可用左右按钮、键盘方向键与 Home / End、手机横滑选择作品。修图首屏突出真实截图中的画布与待确认计划，小屏突出画布。两端均可放大完整截图。
@@ -61,7 +61,7 @@ python -m http.server 8877 --bind 127.0.0.1
 
 ## 素材与来源
 
-原有工程、移动端、数字孪生与修图截图保持原文件不变。`assets/ai-picture-editor/workbench.png` 为修图项目实际运行截图，画布采用自制蓝调海报素材，不包含个人照片或密钥。新增 `assets/web-prototype/overview.png` 来自已公开的智慧增殖站综合看板原型，原型源文件未修改。
+`assets/ai-picture-editor/workbench.png` 为修图项目实际运行截图，画布采用自制蓝调海报素材。`assets/web-prototype/` 收录智慧增殖站管理系统 UI 与交互验收版的综合看板、生产批次和维修工单截图，页面使用演示数据。
 
 修图项目学习与功能设计参考[编程导航 AI 修图智能体](https://github.com/yuyuanweb/ai-picture-editor)，自行实现部分及第三方许可见[修图项目仓库](https://github.com/nigu666/ai-picture-editor)。智慧水产职责同时参考[原型作品集既有说明](https://github.com/nigu666/zhihui-shuichan-jiaohu-yuanxing)。
 
